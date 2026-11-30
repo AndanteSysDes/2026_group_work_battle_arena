@@ -1,6 +1,6 @@
 package server;
 
-
+import client.Protocol;
 import game.BattleResult;
 import game.BattleResultConverter;
 import java.io.BufferedReader;
@@ -37,22 +37,21 @@ public class ClientHandler implements Runnable {
                 String command = parts[0].trim();
                 String data = parts.length > 1 ? parts[1] : "";
 
-                switch (command) {
-                    case "SAVE" -> {
-                        System.out.println(client.getRemoteSocketAddress() + "SAVE : " + data);
-                        String result = save(data);
-                        out.println(result);
-                    }
-                    case "LOAD" -> {
-                        String loadData = load();
-                        out.println(loadData);
-                    }
-                    default -> {
-                        out.println("Invalid request");
-                    }
-
+                if(command.equals(Protocol.SAVE.toString())){
+                    System.out.println(client.getRemoteSocketAddress() + " SAVE request : " + data);
+                    String result = save(data);
+                    out.println(result);
+                    return;
                 }
-                break;
+                if(command.equals(Protocol.LOAD.toString())){
+                    System.out.println(client.getRemoteSocketAddress() + " LOAD request" );
+                    String loadData = load();
+                    out.println(loadData);
+                    return;
+                }
+
+                out.println("Invalid request");
+                return;
             }
 
         } catch (IOException e) {

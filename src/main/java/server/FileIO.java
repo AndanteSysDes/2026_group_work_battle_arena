@@ -47,7 +47,7 @@ public class FileIO {
                 StandardOpenOption.APPEND
         );
 
-        System.out.println("Sparad: " + saveText);
+        System.out.println("Saved: " + saveText);
         return "Sparad framgångsrikt!";
 
     }
