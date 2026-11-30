@@ -20,7 +20,7 @@ public class AutoPlayer extends Player {
     }
 
     @Override
-    public void chooseFighter(){
+    public void chooseFighter() throws IllegalStateException{
         int selectValue =  random.nextInt(3);
         String select = String.valueOf(selectValue+1);
 
@@ -47,14 +47,6 @@ public class AutoPlayer extends Player {
 
         selectValue = random.nextInt(1,3);
         return selectValue;
-    }
-
-    public Random getRandom() {
-        return random;
-    }
-
-    public void setRandom(Random random) {
-        this.random = random;
     }
 
 }
