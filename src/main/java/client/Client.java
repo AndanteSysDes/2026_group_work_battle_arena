@@ -6,9 +6,8 @@ import game.BattleResultConverter;
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
-import java.util.logging.Logger;
 
-//public class Client implements Runnable{
+
 public class Client{
 
   private static final String SEPARATOR = "#";
