@@ -24,7 +24,7 @@ public class Server {
             }
 
         } catch (IOException e){
-            // TODO: Visa fel meddelande.
+            System.out.println("Server error: " + e.getMessage());
         } finally {
             pool.shutdown();
         }
