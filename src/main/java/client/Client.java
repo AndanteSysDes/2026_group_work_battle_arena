@@ -7,8 +7,11 @@ import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
 
-//public class Client implements Runnable{
+
 public class Client{
+
+  private static final String SEPARATOR = "#";
+
     private String protocol;
     private static final String HOST = "127.0.0.1";;
     private static final int PORT = 8080;;
@@ -37,20 +40,16 @@ public class Client{
 
 
             if(protocol.equals(Protocol.SAVE.toString())){
-                out.println(protocol);
-
+                String message = protocol + SEPARATOR + BattleResultConverter.format(saveData);
+                out.println(message);
                 String response = in.readLine();
                 if(response == null){
                     String errorMessage = "Server is closed. Task: " + protocol + " is failed.";
                     System.out.println(errorMessage);
                     return errorMessage;
                 }
-                System.out.println(response);
-                String data = BattleResultConverter.format(saveData);
-                out.println(data);
-                String response2 = in.readLine();
 
-                return response2;
+                return response;
             }
 
             if(protocol.equals(Protocol.LOAD.toString())){
@@ -62,7 +61,7 @@ public class Client{
                     return errorMessage;
                 }
 
-
+                System.out.println(response);
                 return response;
             }
 
@@ -86,7 +85,6 @@ public class Client{
     }
 
     public ArrayList<BattleResult> load() {
-//        this.protocol = "LOAD";
         this.protocol = Protocol.LOAD.toString();
 
         try{
