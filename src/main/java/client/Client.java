@@ -103,7 +103,11 @@ public class Client{
         } catch (IOException e) {
             System.out.println(e.getMessage());
             System.out.println("Det gick inte att ladda data. Kontrollera att servern är igång.");
-            return new ArrayList<BattleResult>();
+            return new ArrayList<>();
+        } catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+            System.out.println("Systemet har mottagit ogiltiga data från servern. Försök igen eller kontakta administratören.");
+            return new ArrayList<>();
         }
 
 
