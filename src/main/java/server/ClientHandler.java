@@ -1,5 +1,6 @@
 package server;
 
+import client.Protocol;
 import game.BattleResult;
 import game.BattleResultConverter;
 
@@ -29,24 +30,21 @@ public class ClientHandler implements Runnable {
 
             while((message = in.readLine()) != null) {
 
-                switch (message) {
-                    case "SAVE" -> {
-                        //out.println("Accept save request");
-                        if((message = in.readLine()) != null){
-                            String result = save(message);
-                            out.println(result);
-                        }
+                if(message.equals(Protocol.SAVE.toString())){
+                    if((message = in.readLine()) != null){
+                        String result = save(message);
+                        out.println(result);
+                        return;
                     }
-                    case "LOAD" -> {
-                        String loadData = load();
-                        out.println(loadData);
-                    }
-                    default -> {
-                        out.println("Invalid request");
-                    }
-
                 }
-                break;
+                if(message.equals(Protocol.LOAD.toString())){
+                    String loadData = load();
+                    out.println(loadData);
+                    return;
+                }
+
+                out.println("Invalid request");
+                return;
             }
 
         } catch (IOException e) {

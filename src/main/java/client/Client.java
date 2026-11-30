@@ -36,7 +36,7 @@ public class Client{
             PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
 
 
-            if(protocol.equals("SAVE")){
+            if(protocol.equals(Protocol.SAVE.toString())){
                 out.println(protocol);
 
                 String response = in.readLine();
@@ -53,7 +53,7 @@ public class Client{
                 return response2;
             }
 
-            if(protocol.equals("LOAD")){
+            if(protocol.equals(Protocol.LOAD.toString())){
                 out.println(protocol);
                 String response = in.readLine();
                 if(response == null){
@@ -74,7 +74,7 @@ public class Client{
     }
 
     public String save(BattleResult battleResult) {
-        this.protocol = "SAVE";
+        this.protocol = Protocol.SAVE.toString();
         this.saveData = battleResult;
         try{
             String response = communicateServer();
@@ -86,7 +86,9 @@ public class Client{
     }
 
     public ArrayList<BattleResult> load() {
-        this.protocol = "LOAD";
+//        this.protocol = "LOAD";
+        this.protocol = Protocol.LOAD.toString();
+
         try{
             String response = communicateServer();
 
