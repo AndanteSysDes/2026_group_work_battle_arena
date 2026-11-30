@@ -38,12 +38,13 @@ public class ClientHandler implements Runnable {
                 String data = parts.length > 1 ? parts[1] : "";
 
                 if(command.equals(Protocol.SAVE.toString())){
-                    System.out.println(client.getRemoteSocketAddress() + "SAVE : " + data);
+                    System.out.println(client.getRemoteSocketAddress() + " SAVE request : " + data);
                     String result = save(data);
                     out.println(result);
                     return;
                 }
                 if(command.equals(Protocol.LOAD.toString())){
+                    System.out.println(client.getRemoteSocketAddress() + " LOAD request" );
                     String loadData = load();
                     out.println(loadData);
                     return;

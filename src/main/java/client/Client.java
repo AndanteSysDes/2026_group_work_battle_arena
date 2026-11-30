@@ -38,34 +38,24 @@ public class Client{
                             (socket.getInputStream()));
             PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
 
+            String message;
 
             if(protocol.equals(Protocol.SAVE.toString())){
-                String message = protocol + SEPARATOR + BattleResultConverter.format(saveData);
-                out.println(message);
-                String response = in.readLine();
-                if(response == null){
-                    String errorMessage = "Server is closed. Task: " + protocol + " is failed.";
-                    System.out.println(errorMessage);
-                    return errorMessage;
-                }
-
-                return response;
+                message = protocol + SEPARATOR + BattleResultConverter.format(saveData);
+            }else if(protocol.equals(Protocol.LOAD.toString())){
+                message = protocol;
+            }else{
+                throw new IOException("Protocol error: Invalid protocol");
             }
 
-            if(protocol.equals(Protocol.LOAD.toString())){
-                out.println(protocol);
-                String response = in.readLine();
-                if(response == null){
-                    String errorMessage = "Server is closed. Task: " + protocol + " is failed.";
-                    System.out.println(errorMessage);
-                    return errorMessage;
-                }
-
-                System.out.println(response);
-                return response;
+            out.println(message);
+            String response = in.readLine();
+            if(response == null){
+                String errorMessage = "Server is closed. Task: " + protocol + " is failed.";
+                throw new IOException(errorMessage);
             }
 
-            throw new IOException("Protocol error: Invalid protocol");
+            return response;
 
         }catch(IOException e){
            throw new IOException("Connection error: " + e.getMessage());
