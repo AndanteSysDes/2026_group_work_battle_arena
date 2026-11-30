@@ -45,7 +45,7 @@ class FileIOTest {
 
         String expected ="Asuka,Warrior,Mage,Asuka,5:";
         assertEquals(List.of(expected) , Files.readAllLines(testFile));
-        assertEquals("Saved successfully!", message);
+        assertEquals("Sparad framgångsrikt!", message);
 
     }
 
