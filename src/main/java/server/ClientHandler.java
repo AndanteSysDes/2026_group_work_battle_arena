@@ -1,8 +1,8 @@
 package server;
 
+
 import game.BattleResult;
 import game.BattleResultConverter;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -10,6 +10,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 
 public class ClientHandler implements Runnable {
+    private static final String SEPARATOR = "#";
     private final Socket socket;
     private FileIO fileIo;
 
@@ -22,20 +23,25 @@ public class ClientHandler implements Runnable {
     public void run() {
 
         try(Socket client = socket){
-            BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
-            PrintWriter out = new PrintWriter(client.getOutputStream(), true);
+            BufferedReader in = new BufferedReader
+                    (new InputStreamReader
+                            (client.getInputStream()));
+            PrintWriter out = new PrintWriter
+                    (client.getOutputStream(), true);
 
             String message;
 
             while((message = in.readLine()) != null) {
 
-                switch (message) {
+                String[] parts = message.split(SEPARATOR,2);
+                String command = parts[0].trim();
+                String data = parts.length > 1 ? parts[1] : "";
+
+                switch (command) {
                     case "SAVE" -> {
-                        //out.println("Accept save request");
-                        if((message = in.readLine()) != null){
-                            String result = save(message);
-                            out.println(result);
-                        }
+                        System.out.println(client.getRemoteSocketAddress() + "SAVE : " + data);
+                        String result = save(data);
+                        out.println(result);
                     }
                     case "LOAD" -> {
                         String loadData = load();
