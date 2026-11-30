@@ -26,10 +26,13 @@ class ClientTest {
                     )
             );
         }
+        System.out.println("OBS: Om save.txt innehåller annat än testdata kommer detta test alltid att misslyckas.");
     }
 
     @Test
     void save(){
+        System.out.println("OBS: När du kör det här testet skapas en ny sparfil.");
+
         BattleResult saveData = new BattleResult(
                 "Asuka",
                 "Mage",
@@ -41,7 +44,7 @@ class ClientTest {
         client = new Client();
         String response = client.save(saveData);
 
-        assertEquals(response, "Saved successfully!");
+        assertEquals(response, "Sparad framgångsrikt!");
 
     }
 
