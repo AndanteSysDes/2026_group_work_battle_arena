@@ -1,21 +1,16 @@
 package server;
 
-import client.Client;
+
 import game.BattleResult;
 import game.BattleResultConverter;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
-import java.util.logging.Logger;
 
 public class ClientHandler implements Runnable {
-
     private static final String SEPARATOR = "#";
-
-
     private final Socket socket;
     private FileIO fileIo;
 
@@ -42,19 +37,12 @@ public class ClientHandler implements Runnable {
                 String command = parts[0].trim();
                 String data = parts.length > 1 ? parts[1] : "";
 
-
                 switch (command) {
                     case "SAVE" -> {
 
                         System.out.println(client.getRemoteSocketAddress() + "SAVE : " + data);
-//                        String result = save(message);
                         String result = save(data);
                         out.println(result);
-//                        if((message = in.readLine()) != null){
-//                            String result = save(data);
-//                            System.out.println(client + " Accept save request" + data);
-//                            out.println(result);
-//                        }
                     }
                     case "LOAD" -> {
                         String loadData = load();

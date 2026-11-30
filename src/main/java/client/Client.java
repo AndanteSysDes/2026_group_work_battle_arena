@@ -45,8 +45,6 @@ public class Client{
                 String message = protocol + SEPARATOR + BattleResultConverter.format(saveData);
 
                 out.println(message);
-
-
                 String response = in.readLine();
                 if(response == null){
                     String errorMessage = "Server is closed. Task: " + protocol + " is failed.";
