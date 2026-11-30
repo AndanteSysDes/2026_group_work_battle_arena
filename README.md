@@ -2,7 +2,7 @@
 
 Ett gruppprojekt i kursen Java objektorienterad programmering på Nackademin.
 
-Battle Arena är ett textbaserat strids­spel för konsolen. Du väljer en karaktär och slåss mot datorn. När striden är slut sparas resultatet på en server, och du kan titta på tidigare matcher i spelhistoriken.
+Battle Arena är ett textbaserat stridsspel för konsolen. Du väljer en karaktär och slåss mot datorn. När striden är slut sparas resultatet på en server, och du kan titta på tidigare matcher i spelhistoriken.
 
 ## Karaktärer
 
@@ -14,15 +14,13 @@ Battle Arena är ett textbaserat strids­spel för konsolen. Du väljer en karak
 
 ## Så spelar man
 
-1. Välj **1** i menyn för att starta spelet.
-2. Skriv ditt namn och välj karaktär. Datorn (AutoPlayer) får en slumpad karaktär.
-3. Spelet slumpar vem som börjar varje runda.
-4. När det är din tur väljer du:
-    - **1** för vanlig attack
-    - **2** för specialförmåga (går bara att använda en gång per strid)
+1. Välj **1** i huvudmenyn för att starta ett spel.
+2. Skriv ditt namn och välj karaktär. Datorn får en slumpad karaktär.
+3. Spelet slumpar vem som börjar i varje runda.
+4. När det är din tur väljer du **1** för vanlig attack eller **2** för specialförmåga. Specialförmågan går bara att använda en gång per strid.
 5. Den som först når 0 HP har förlorat.
-6. Resultatet visas och sparas på servern.
-   Välj **2** i menyn för att se spelhistoriken, eller **0** för att avsluta.
+6. Resultatet visas och skickas till servern för att sparas.
+   Välj **2** i huvudmenyn för att se spelhistoriken, eller **0** för att avsluta.
 
 ## Starta programmet
 
@@ -33,7 +31,7 @@ Du behöver Java 25 och Maven.
 mvn compile
 ```
 
-2. Starta **servern** först (den lyssnar på port 8080):
+2. Starta **servern** först. Den lyssnar på port 8080:
 ```
 java -cp target/classes server.Server
 ```
@@ -54,7 +52,8 @@ src/main/java
 │   ├── Fighter.java           Gemensam grundklass (HP, attack, ta skada)
 │   ├── Warrior, Mage, Ranger  De tre karaktärerna
 │   ├── FighterType.java       Fasta värden för varje karaktär
-│   └── ActionType.java        Vanlig attack och specialförmågor
+│   ├── ActionType.java        Vanlig attack och specialförmågor
+│   └── SpecialAbility.java    Gränssnitt för specialförmågor
 ├── game/                      Spelets logik
 │   ├── Game.java              Sätter upp, startar och avslutar ett spel
 │   ├── BattleService.java     Själva striden, runda för runda
@@ -67,16 +66,16 @@ src/main/java
     ├── ClientHandler.java     Hanterar en klient i en egen tråd
     └── FileIO.java            Sparar och läser resultat i filen save.txt
  
-src/test/java                  JUnit-tester för modellerna, spelet, klienten och servern
+src/test/java                  JUnit-tester
 ```
 
 ## Hur Client och Server pratar
 
-Klienten och servern skickar textrader till varandra över en socket (port 8080).
+Klienten och servern skickar textrader till varandra över en socket (port 8080). Klienten öppnar en ny anslutning för varje förfrågan, och servern stänger den när den har svarat.
 
-- **SAVE**: klienten skickar `SAVE`, sedan en rad med resultatet, till exempel `Anna,Warrior,Mage,Anna,7` (namn, din karaktär, datorns karaktär, vinnare, antal rundor). Servern sparar och svarar om det gick bra.
+- **SAVE**: klienten skickar en enda rad med kommandot och resultatet, åtskilda av `#`, till exempel `SAVE#Anna,Warrior,Mage,Anna,7`. Resultatet består av namn, din karaktär, datorns karaktär, vinnare och antal rundor. Servern kontrollerar datan, sparar den och svarar om det gick bra.
 - **LOAD**: klienten skickar `LOAD`. Servern svarar med alla sparade resultat på en rad, där varje resultat avslutas med `:`.
-  Servern använder en trådpool med 10 trådar, så flera klienter kan vara anslutna samtidigt. Resultaten sparas i filen `save.txt`, och `FileIO` är trådsäker (`synchronized`) så att två klienter inte skriver i filen på samma gång.
+  Servern använder en trådpool med 10 trådar, så flera klienter kan vara anslutna samtidigt. Resultaten sparas i filen `save.txt`, som inte ingår i Git. `FileIO` är trådsäker (`synchronized`), så två klienter kan inte skriva i filen på samma gång.
 
 ## Tester
 
@@ -86,7 +85,14 @@ Kör alla tester med:
 mvn test
 ```
 
-Testerna kontrollerar bland annat att karaktärerna har rätt HP och attackintervall, att Warriors Defence bara gäller en attack, att HP aldrig går under 0, att Mage inte kan få mer HP än max, och att resultat kan omvandlas till text och tillbaka.
+Testerna täcker bland annat:
+
+- karaktärernas HP och attackintervall, och att HP aldrig går under 0
+- Warriors Defence (gäller bara en attack) och Mages Heal (aldrig mer än max HP)
+- `Player`, `AutoPlayer`, `BattleService` och `Game`
+- att resultat kan omvandlas till text och tillbaka (`BattleResultConverter`)
+- `Client` och `FileIO`
+
 ## Krav
 
 - Java 25
