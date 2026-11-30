@@ -46,11 +46,15 @@ public class ClientHandler implements Runnable {
                 switch (command) {
                     case "SAVE" -> {
 
-                        if((message = in.readLine()) != null){
-                            String result = save(message);
-                            System.out.println(client + " Accept save request" + data);
-                            out.println(result);
-                        }
+                        System.out.println(client.getRemoteSocketAddress() + "SAVE : " + data);
+//                        String result = save(message);
+                        String result = save(data);
+                        out.println(result);
+//                        if((message = in.readLine()) != null){
+//                            String result = save(data);
+//                            System.out.println(client + " Accept save request" + data);
+//                            out.println(result);
+//                        }
                     }
                     case "LOAD" -> {
                         String loadData = load();

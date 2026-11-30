@@ -42,7 +42,7 @@ public class Client{
 
             if(protocol.equals("SAVE")){
 
-                String message = protocol + "SAVE" + SEPARATOR + saveData;
+                String message = protocol + SEPARATOR + BattleResultConverter.format(saveData);
 //                out.println(protocol);
                 out.println(message);
 
