@@ -43,7 +43,7 @@ public class Client{
             if(protocol.equals("SAVE")){
 
                 String message = protocol + SEPARATOR + BattleResultConverter.format(saveData);
-//                out.println(protocol);
+
                 out.println(message);
 
 
@@ -54,14 +54,8 @@ public class Client{
 
                     return errorMessage;
                 }
-                System.out.println(response);
 
-                String data = BattleResultConverter.format(saveData);
-                out.println(data);
-                String response2 = in.readLine();
-                System.out.println(response2);
-
-                return response2;
+                return response;
             }
 
             if(protocol.equals("LOAD")){
