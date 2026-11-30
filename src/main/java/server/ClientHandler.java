@@ -13,7 +13,7 @@ import java.util.logging.Logger;
 
 public class ClientHandler implements Runnable {
 
-    private static final Logger logger =Logger.getLogger(ClientHandler.class.getName());
+
     private final Socket socket;
     private FileIO fileIo;
 
