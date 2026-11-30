@@ -11,7 +11,7 @@ import java.util.logging.Logger;
 //public class Client implements Runnable{
 public class Client{
 
-    private static final Logger logger =Logger.getLogger(Client.class.getName());
+  private static final String SEPARATOR = "#";
 
     private String protocol;
     private static final String HOST = "127.0.0.1";;
@@ -41,24 +41,26 @@ public class Client{
 
 
             if(protocol.equals("SAVE")){
-                //out.println(protocol);
-                logger.info(protocol);
+
+                String message = protocol + "SAVE" + SEPARATOR + saveData;
+//                out.println(protocol);
+                out.println(message);
+
 
                 String response = in.readLine();
                 if(response == null){
-//                    String errorMessage = "Server is closed. Task: " + protocol + " is failed.";
-//                    System.out.println(errorMessage);
-                    logger.warning("Server responded with null");
-                   // return errorMessage;
-                    return null;
+                    String errorMessage = "Server is closed. Task: " + protocol + " is failed.";
+                    System.out.println(errorMessage);
+
+                    return errorMessage;
                 }
-//                System.out.println(response);
-                logger.info(response);
+                System.out.println(response);
+
                 String data = BattleResultConverter.format(saveData);
                 out.println(data);
                 String response2 = in.readLine();
-//                System.out.println(response2);
-                logger.info(response2);
+                System.out.println(response2);
+
                 return response2;
             }
 

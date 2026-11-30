@@ -13,6 +13,8 @@ import java.util.logging.Logger;
 
 public class ClientHandler implements Runnable {
 
+    private static final String SEPARATOR = "#";
+
 
     private final Socket socket;
     private FileIO fileIo;
@@ -26,25 +28,27 @@ public class ClientHandler implements Runnable {
     public void run() {
 
         try(Socket client = socket){
-            BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
-            PrintWriter out = new PrintWriter(client.getOutputStream(), true);
+            BufferedReader in = new BufferedReader
+                    (new InputStreamReader
+                            (client.getInputStream()));
+            PrintWriter out = new PrintWriter
+                    (client.getOutputStream(), true);
 
             String message;
 
             while((message = in.readLine()) != null) {
-//                String[] parts = line.trim().split(" ",2);
-//                String command = parts[0].toUpperCase();
-                String[] parts = message.trim().split(" ",2);
+
+                String[] parts = message.split(SEPARATOR,2);
+                String command = parts[0].trim();
                 String data = parts.length > 1 ? parts[1] : "";
-                String command = parts[0].toUpperCase();
+
 
                 switch (command) {
                     case "SAVE" -> {
-                        //out.println("Accept save request");
 
                         if((message = in.readLine()) != null){
                             String result = save(message);
-                            logger.info(client + " Accept save request" + data);
+                            System.out.println(client + " Accept save request" + data);
                             out.println(result);
                         }
                     }
