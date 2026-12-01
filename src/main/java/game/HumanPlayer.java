@@ -44,12 +44,6 @@ public class HumanPlayer extends Player {
 
     public void chooseFighter() throws EOFException {
         String errorMessage = "Ogiltigt val, ange mellan 1 och 3.";
-        String warriorDescription = "1. Warrior ---  HP:120\n    Specialförmåga: " + ActionType.DEFENCE.getDisplayName()
-                + "\n    " + ActionType.DEFENCE.getDescription() ;
-        String mageDescription = "2. Mage ---  HP:90\n    Specialförmåga: " + ActionType.HEAL.getDisplayName()
-                + "\n    " + ActionType.HEAL.getDescription() ;
-        String rangerDescription = "3. Ranger ---  HP:105\n    Specialförmåga: " + ActionType.PRECISE_SHOT.getDisplayName()
-                + "\n    " + ActionType.PRECISE_SHOT.getDescription() ;
         boolean isInvalidValue = false;
 
         while (getFighter() == null) {
@@ -59,9 +53,9 @@ public class HumanPlayer extends Player {
             isInvalidValue = false;
 
             System.out.println("Välj bland följande karaktärer:");
-            System.out.println(warriorDescription);
-            System.out.println(mageDescription);
-            System.out.println(rangerDescription);
+            System.out.println(FighterType.WARRIOR.getDescription());
+            System.out.println(FighterType.MAGE.getDescription());
+            System.out.println(FighterType.RANGER.getDescription());
             System.out.print("\nVälj ditt karaktär: ");
 
             if (!scanner.hasNextLine()) {
@@ -74,13 +68,17 @@ public class HumanPlayer extends Player {
                 continue;
             }
 
-            switch (input) {
-                case "1" -> setFighter(new Warrior());
-                case "2" -> setFighter(new Mage());
-                case "3" -> setFighter(new Ranger());
-                default -> {
-                    isInvalidValue = true;
-                }
+            if(!FighterType.containsFighterOption(input)){
+                isInvalidValue = true;
+                continue;
+            }
+
+            if(input.equals(FighterType.WARRIOR.getInputValue())){
+                setFighter(new Warrior());
+            } else if(input.equals(FighterType.MAGE.getInputValue())){
+                setFighter(new Mage());
+            } else if(input.equals(FighterType.RANGER.getInputValue())) {
+                setFighter(new Ranger());
             }
         }
     }
